@@ -1,0 +1,12 @@
+#
+#	Homebrew — Apple Silicon development toolchain
+#
+typeset -U path PATH
+path=(
+  /opt/homebrew/opt/curl/bin
+  /opt/homebrew/opt/openssl@4/bin
+  /opt/homebrew/bin
+  /opt/homebrew/sbin
+  $path
+)
+export PATH
