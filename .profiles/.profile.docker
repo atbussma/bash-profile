@@ -1,4 +1,8 @@
-# Docker
-
+# docker
 export DOCKERPATH="/Applications/Docker.app/Contents/Resources/bin"
-export PATH=$PATH:${DOCKERPATH}
+if [ -d "$DOCKERPATH" ]; then
+    case ":$PATH:" in
+        *":$DOCKERPATH:"*) ;;
+        *) export PATH="$PATH:$DOCKERPATH" ;;
+    esac
+fi

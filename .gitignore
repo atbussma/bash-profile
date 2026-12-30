@@ -1,0 +1,7 @@
+.DS_Store
+/archive/
+/out/
+/~/
+__pycache__/
+*.py[cod]
+.pytest_cache/

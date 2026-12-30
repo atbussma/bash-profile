@@ -26,6 +26,8 @@ sourceExtension() {
         . "$extension_file"
     fi
 }
+sourceExtension "development"
+sourceExtension "rust"
 sourceExtension "1password"
 sourceExtension "nvm"
 sourceExtension "git.completion"
@@ -35,4 +37,3 @@ sourceExtension "vscode"
 sourceExtension "python"
 sourceExtension "java"
 sourceExtension "docker"
-sourceExtension "development"

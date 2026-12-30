@@ -1,12 +1,32 @@
-#
-#	Homebrew — Apple Silicon development toolchain
-#
-typeset -U path PATH
-path=(
-  /opt/homebrew/opt/curl/bin
-  /opt/homebrew/opt/openssl@4/bin
-  /opt/homebrew/bin
-  /opt/homebrew/sbin
-  $path
-)
-export PATH
+# Homebrew — Apple Silicon development toolchain
+if [ -n "${ZSH_VERSION:-}" ]; then
+    typeset -gU path PATH
+    path=(
+        /opt/homebrew/opt/curl/bin
+        /opt/homebrew/opt/openssl@4/bin
+        /opt/homebrew/bin
+        /opt/homebrew/sbin
+        "${path[@]}"
+    )
+    export PATH
+elif [ -n "${BASH_VERSION:-}" ]; then
+    _development_path=$(
+        candidate="/opt/homebrew/opt/curl/bin"
+        candidate="$candidate:/opt/homebrew/opt/openssl@4/bin"
+        candidate="$candidate:/opt/homebrew/bin:/opt/homebrew/sbin"
+        candidate="$candidate:$PATH"
+
+        result=
+        IFS=: read -r -a entries <<< "$candidate"
+        for entry in "${entries[@]}"; do
+            [ -n "$entry" ] || continue
+            case ":$result:" in
+                (*":$entry:"*) continue ;;
+            esac
+            result="${result:+$result:}$entry"
+        done
+        printf '%s' "$result"
+    )
+    export PATH="$_development_path"
+    unset _development_path
+fi

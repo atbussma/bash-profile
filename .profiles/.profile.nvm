@@ -1,14 +1,13 @@
-#
-#   Node Version Manager
-#
+# Node Version Manager
+case "${NVM_DIR:-}" in
+    ''|'~/.nvm') export NVM_DIR="$HOME/.nvm" ;;
+    *) export NVM_DIR ;;
+esac
 
-#
-#   check if NVM is installed via Homebrew
-#
-if ! brew list nvm &>/dev/null; then
-    echo "NVM not found via Homebrew. Installing..."
-    brew install nvm
+if command -v brew >/dev/null 2>&1; then
+    _nvm_prefix="$(brew --prefix nvm 2>/dev/null)"
+    if [ -n "$_nvm_prefix" ] && [ -r "$_nvm_prefix/nvm.sh" ]; then
+        . "$_nvm_prefix/nvm.sh"
+    fi
+    unset _nvm_prefix
 fi
-
-export NVM_DIR="~/.nvm"
-source "$(brew --prefix nvm)/nvm.sh"

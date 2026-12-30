@@ -1,3 +1,8 @@
-# VSCode
-export VSCODEPATH="/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin"
-export PATH="$PATH:$VSCODEPATH"
+# vscode
+export VSCODEPATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+if [ -d "$VSCODEPATH" ]; then
+    case ":$PATH:" in
+        *":$VSCODEPATH:"*) ;;
+        *) export PATH="$PATH:$VSCODEPATH" ;;
+    esac
+fi
